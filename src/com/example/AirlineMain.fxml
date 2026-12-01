@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.AirlineMainController">
+    <top>
+        <HBox alignment="CENTER_LEFT" style="-fx-padding: 15; -fx-background-color: #eeeeee;">
+            <!-- 就是这里，把 font 属性换成了 style 样式 -->
+            <Text fx:id="txtWelcome" text="航司后台系统" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="退出登录" />
+        </HBox>
+    </top>
+    <center>
+        <Label text="航司专属操作区..." style="-fx-font-size: 16px;" />
+    </center>
+</BorderPane>

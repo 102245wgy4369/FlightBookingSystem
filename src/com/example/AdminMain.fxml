@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.AdminMainController">
+    <top>
+        <HBox alignment="CENTER_LEFT" style="-fx-padding: 15; -fx-background-color: #eeeeee;">
+            <Text fx:id="txtWelcome" text="管理员后台系统" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="退出登录" />
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="10" style="-fx-padding: 20;">
+            <Text text="新增航班" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtFlightNo" promptText="航班号(如CA123)" />
+                <TextField fx:id="txtRouteId" promptText="航线ID(如1)" prefWidth="100" />
+                <TextField fx:id="txtAircraftId" promptText="机型ID(如1)" prefWidth="100" />
+                <TextField fx:id="txtAirlineId" promptText="航司ID(如1)" prefWidth="100" />
+                <DatePicker fx:id="dpStartDate" promptText="起飞日期" />
+                <TextField fx:id="txtStartTime" promptText="时间(如10:00)" prefWidth="100" />
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBasePrice" promptText="基础票价" />
+                <TextField fx:id="txtTotalSeats" promptText="总座位数" />
+                <Button text="添加航班" onAction="#addFlight" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+            </HBox>
+            <Text text="提示：航线ID、机型ID、航司ID 需要根据你数据库里的已有数据填写（测试数据里都是1）。" style="-fx-text-fill: gray;" />
+        </VBox>
+    </center>
+</BorderPane>

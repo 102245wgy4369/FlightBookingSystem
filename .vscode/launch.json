@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch JavaFX",
+            "request": "launch",
+            "mainClass": "com.example.Main",
+            "vmArgs": "--module-path D:/MyApps/javafx-sdk-17.0.21/lib --add-modules javafx.controls,javafx.fxml"
+        }
+    ]
+}

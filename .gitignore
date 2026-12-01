@@ -1,0 +1,11 @@
+# 忽略编译生成的字节码文件
+bin/
+*.class
+target/
+
+# 忽略 VSCode 的个人配置文件 (可选，有些老师喜欢看配置，你可以不写这一行)
+.vscode/settings.json
+
+# 忽略系统生成的隐藏文件
+.DS_Store
+Thumbs.db

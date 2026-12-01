@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.PassengerMainController">
+    <top>
+        <!-- 顶部欢迎栏 -->
+        <HBox alignment="CENTER_LEFT" style="-fx-padding: 15; -fx-background-color: #eeeeee;">
+            <Text fx:id="txtWelcome" text="旅客中心" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="退出登录" />
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-padding: 5;">
+            <!-- 选项卡 1：查票与订票 -->
+            <Tab text="航班查询与预订">
+                <VBox spacing="10">
+                    <!-- 查询条件栏（只保留这一个） -->
+                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 10;">
+                        <Label text="出发地:" />
+                        <TextField fx:id="txtSearchStart" promptText="如: 南昌" />
+                        <Label text="目的地:" />
+                        <TextField fx:id="txtSearchEnd" promptText="如: 北京" />
+                        <Button text="查询航班" onAction="#searchFlights" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+                        <Button text="显示全部" onAction="#loadAllFlights" />
+                    </HBox>
+                    
+                    <TableView fx:id="flightTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colFlightNo" text="航班号" prefWidth="100" />
+                            <TableColumn fx:id="colStart" text="出发地" prefWidth="100" />
+                            <TableColumn fx:id="colEnd" text="目的地" prefWidth="100" />
+                            <TableColumn fx:id="colTime" text="起飞时间" prefWidth="150" />
+                            <TableColumn fx:id="colAirline" text="航空公司" prefWidth="120" />
+                            <TableColumn fx:id="colPrice" text="票价(¥)" prefWidth="100" />
+                            <TableColumn fx:id="colRemaining" text="剩余座位" prefWidth="100" />
+                        </columns>
+                    </TableView>
+                    
+                    <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-padding: 10;">
+                        <Button text="立即预订" onAction="#bookTicket" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 8 20;" />
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- 选项卡 2：我的订单 -->
+            <Tab text="我的订单">
+                <VBox spacing="10">
+                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 10;">
+                        <Button text="刷新订单列表" onAction="#loadMyOrders" style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+                    </HBox>
+                    <TableView fx:id="orderTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colOrderId" text="订单号" prefWidth="200" />
+                            <TableColumn fx:id="colOrderFlightNo" text="航班号" prefWidth="100" />
+                            <TableColumn fx:id="colOrderTime" text="下单时间" prefWidth="150" />
+                            <TableColumn fx:id="colOrderMoney" text="总金额(¥)" prefWidth="100" />
+                            <TableColumn fx:id="colOrderStatus" text="状态" prefWidth="100" />
+                        </columns>
+                    </TableView>
+                    <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-padding: 10;">
+                        <Button text="退票 / 取消订单" onAction="#cancelOrder" style="-fx-background-color: #F44336; -fx-text-fill: white;" />
+                    </HBox>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.LoginController">
+    <center>
+        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 40;">
+            
+            <!-- 修改了这里的字体写法 -->
+            <Text text="机票预订系统" style="-fx-font-family: 'Arial'; -fx-font-size: 24px; -fx-font-weight: bold;" />
+            
+            <ComboBox fx:id="cbRole" prefWidth="200" promptText="请选择登录角色" />
+            
+            <TextField fx:id="txtUsername" promptText="请输入账号" prefWidth="200"/>
+            
+            <PasswordField fx:id="txtPwd" promptText="请输入密码" prefWidth="200"/>
+            
+            <Button text="登录" onAction="#doLogin" prefWidth="200" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-size: 14px;"/>
+        </VBox>
+    </center>
+</BorderPane>
